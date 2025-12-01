@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<!-- saved from url=(0108)file:///C:/Users/Erick/AppData/Local/Microsoft/Windows/INetCache/IE/KPSDN6XX/christmas-gift-exchange[1].html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Intercambio Navideño 🎁</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Nieve cayendo */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 20px;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 2px 2px 10px rgba(255,215,0,0.5); }
+            50% { text-shadow: 2px 2px 20px rgba(255,215,0,1), 0 0 30px rgba(255,215,0,0.8); }
+        }
+
+        .subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .gifts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .gift-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .gift-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .gift-card h2 {
+            color: #c41e3a;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-base {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #c41e3a 0%, #e63946 100%);
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .gift-ribbon-v {
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: gold;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+
+        .gift-ribbon-h {
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: gold;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+
+        .gift-bow {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 40px;
+            background: gold;
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 0 15px rgba(255,215,0,0.7);
+        }
+
+        .gift-bow::before,
+        .gift-bow::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: gold;
+            border-radius: 50%;
+            top: 5px;
+        }
+
+        .gift-bow::before {
+            left: -15px;
+        }
+
+        .gift-bow::after {
+            right: -15px;
+        }
+
+        .code-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            text-align: center;
+            transition: border-color 0.3s ease;
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: #c41e3a;
+        }
+
+        .unlock-btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background: #0f9d58;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .unlock-btn:hover {
+            background: #0d8548;
+        }
+
+        .error-msg {
+            color: #c41e3a;
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Animación de apertura del regalo */
+        .gift-opening {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .gift-explode {
+            animation: explode 0.8s ease forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+
+        .revealed-name {
+            font-size: 48px;
+            color: #c41e3a;
+            font-weight: bold;
+            animation: revealName 1s ease;
+            text-shadow: 2px 2px 10px rgba(196, 30, 58, 0.5);
+        }
+
+        @keyframes revealName {
+            0% {
+                transform: scale(0) rotate(360deg);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: gold;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .opened {
+            background: rgba(200, 255, 200, 0.95);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎄 Intercambio Navideño 2024 🎄</h1>
+        <p class="subtitle">Ingresa tu código secreto para descubrir tu amigo secreto</p>
+    </header>
+
+    <div class="gifts-container" id="giftsContainer"><div class="gift-card" id="card-Erick">
+                    <h2>🎅 Erick</h2>
+                    <div class="gift-box" id="gift-Erick">
+                        <div class="gift-base">
+                            <div class="gift-ribbon-v"></div>
+                            <div class="gift-ribbon-h"></div>
+                            <div class="gift-bow"></div>
+                        </div>
+                    </div>
+                    <input type="text" class="code-input" id="input-Erick" placeholder="Código secreto">
+                    <button class="unlock-btn" onclick="unlockGift(&#39;Erick&#39;)">🔓 Abrir Regalo</button>
+                    <div class="error-msg" id="error-Erick"></div>
+                </div><div class="gift-card" id="card-Papá">
+                    <h2>🎅 Papá</h2>
+                    <div class="gift-box" id="gift-Papá">
+                        <div class="gift-base">
+                            <div class="gift-ribbon-v"></div>
+                            <div class="gift-ribbon-h"></div>
+                            <div class="gift-bow"></div>
+                        </div>
+                    </div>
+                    <input type="text" class="code-input" id="input-Papá" placeholder="Código secreto">
+                    <button class="unlock-btn" onclick="unlockGift(&#39;Papá&#39;)">🔓 Abrir Regalo</button>
+                    <div class="error-msg" id="error-Papá"></div>
+                </div><div class="gift-card" id="card-Mamá">
+                    <h2>🎅 Mamá</h2>
+                    <div class="gift-box" id="gift-Mamá">
+                        <div class="gift-base">
+                            <div class="gift-ribbon-v"></div>
+                            <div class="gift-ribbon-h"></div>
+                            <div class="gift-bow"></div>
+                        </div>
+                    </div>
+                    <input type="text" class="code-input" id="input-Mamá" placeholder="Código secreto">
+                    <button class="unlock-btn" onclick="unlockGift(&#39;Mamá&#39;)">🔓 Abrir Regalo</button>
+                    <div class="error-msg" id="error-Mamá"></div>
+                </div><div class="gift-card" id="card-Angie">
+                    <h2>🎅 Angie</h2>
+                    <div class="gift-box" id="gift-Angie">
+                        <div class="gift-base">
+                            <div class="gift-ribbon-v"></div>
+                            <div class="gift-ribbon-h"></div>
+                            <div class="gift-bow"></div>
+                        </div>
+                    </div>
+                    <input type="text" class="code-input" id="input-Angie" placeholder="Código secreto">
+                    <button class="unlock-btn" onclick="unlockGift(&#39;Angie&#39;)">🔓 Abrir Regalo</button>
+                    <div class="error-msg" id="error-Angie"></div>
+                </div><div class="gift-card" id="card-Lili">
+                    <h2>🎅 Lili</h2>
+                    <div class="gift-box" id="gift-Lili">
+                        <div class="gift-base">
+                            <div class="gift-ribbon-v"></div>
+                            <div class="gift-ribbon-h"></div>
+                            <div class="gift-bow"></div>
+                        </div>
+                    </div>
+                    <input type="text" class="code-input" id="input-Lili" placeholder="Código secreto">
+                    <button class="unlock-btn" onclick="unlockGift(&#39;Lili&#39;)">🔓 Abrir Regalo</button>
+                    <div class="error-msg" id="error-Lili"></div>
+                </div></div>
+
+    <script>
+        // Función para barajar array (Fisher-Yates)
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Función para asignar intercambio sin repetirse a sí mismo
+        function generateSecretSanta(names) {
+            let givers = [...names];
+            let receivers = [...names];
+            let assignments = {};
+            let attempts = 0;
+            const maxAttempts = 1000;
+
+            while (attempts < maxAttempts) {
+                receivers = shuffle([...names]);
+                let valid = true;
+
+                for (let i = 0; i < names.length; i++) {
+                    if (givers[i] === receivers[i]) {
+                        valid = false;
+                        break;
+                    }
+                }
+
+                if (valid) {
+                    for (let i = 0; i < names.length; i++) {
+                        assignments[givers[i]] = receivers[i];
+                    }
+                    return assignments;
+                }
+                attempts++;
+            }
+
+            return null;
+        }
+
+        // Generar códigos aleatorios
+        function generateCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 8; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+
+        // Configuración del intercambio
+        const names = ['Erick', 'Papá', 'Mamá', 'Angie', 'Lili'];
+        const assignments = generateSecretSanta(names);
+        const participants = {};
+
+        names.forEach(name => {
+            participants[name] = {
+                code: generateCode(),
+                assignedTo: assignments[name]
+            };
+        });
+
+        // Mostrar códigos en consola (para que los copies)
+        console.log('🎅 CÓDIGOS SECRETOS - Guárdalos y repártelos:');
+        console.log('================================================');
+        Object.keys(participants).forEach(name => {
+            console.log(`${name}: ${participants[name].code}`);
+        });
+        console.log('================================================');
+
+        const openedGifts = new Set();
+
+        // Crear nieve
+        function createSnow() {
+            setInterval(() => {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = '❄';
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                snowflake.style.opacity = Math.random();
+                snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                document.body.appendChild(snowflake);
+
+                setTimeout(() => snowflake.remove(), 5000);
+            }, 200);
+        }
+
+        // Crear confetti
+        function createConfetti(x, y) {
+            const colors = ['#c41e3a', '#0f9d58', '#ffd700', '#4285f4', '#ffffff'];
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = x + 'px';
+                confetti.style.top = y + 'px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 200 + 100;
+                confetti.style.setProperty('--x', Math.cos(angle) * velocity + 'px');
+                confetti.style.setProperty('--y', Math.sin(angle) * velocity + 'px');
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Crear tarjetas de regalos
+        function createGiftCards() {
+            const container = document.getElementById('giftsContainer');
+            
+            Object.keys(participants).forEach(name => {
+                const card = document.createElement('div');
+                card.className = 'gift-card';
+                card.id = `card-${name}`;
+                
+                card.innerHTML = `
+                    <h2>🎅 ${name}</h2>
+                    <div class="gift-box" id="gift-${name}">
+                        <div class="gift-base">
+                            <div class="gift-ribbon-v"></div>
+                            <div class="gift-ribbon-h"></div>
+                            <div class="gift-bow"></div>
+                        </div>
+                    </div>
+                    <input type="text" class="code-input" id="input-${name}" placeholder="Código secreto">
+                    <button class="unlock-btn" onclick="unlockGift('${name}')">🔓 Abrir Regalo</button>
+                    <div class="error-msg" id="error-${name}"></div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Función para abrir el regalo
+        function unlockGift(name) {
+            if (openedGifts.has(name)) {
+                return;
+            }
+
+            const input = document.getElementById(`input-${name}`);
+            const error = document.getElementById(`error-${name}`);
+            const giftBox = document.getElementById(`gift-${name}`);
+            const card = document.getElementById(`card-${name}`);
+            const code = input.value.trim().toUpperCase();
+
+            if (code === participants[name].code) {
+                openedGifts.add(name);
+                error.textContent = '';
+                
+                // Animación de apertura
+                giftBox.classList.add('gift-opening');
+                
+                setTimeout(() => {
+                    giftBox.classList.remove('gift-opening');
+                    giftBox.classList.add('gift-explode');
+                    
+                    const rect = giftBox.getBoundingClientRect();
+                    createConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                }, 500);
+
+                setTimeout(() => {
+                    giftBox.innerHTML = `<div class="revealed-name">🎁<br>${participants[name].assignedTo}<br>🎁</div>`;
+                    card.classList.add('opened');
+                    input.style.display = 'none';
+                    document.querySelector(`#card-${name} .unlock-btn`).style.display = 'none';
+                }, 1300);
+
+            } else {
+                error.textContent = '❌ Código incorrecto. Intenta de nuevo.';
+                giftBox.classList.add('gift-opening');
+                setTimeout(() => giftBox.classList.remove('gift-opening'), 500);
+            }
+        }
+
+        // Permitir presionar Enter para abrir
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const input = e.target;
+                if (input.classList.contains('code-input')) {
+                    const name = input.id.replace('input-', '');
+                    unlockGift(name);
+                }
+            }
+        });
+
+        // Inicializar
+        createSnow();
+        createGiftCards();
+    </script>
+
+<div class="snowflake" style="left: 19.546%; animation-duration: 4.64912s; opacity: 0.46237; font-size: 12.3301px;">❄</div><div class="snowflake" style="left: 43.8911%; animation-duration: 4.60673s; opacity: 0.670967; font-size: 10.849px;">❄</div><div class="snowflake" style="left: 14.4512%; animation-duration: 3.26006s; opacity: 0.886934; font-size: 15.3608px;">❄</div><div class="snowflake" style="left: 57.1951%; animation-duration: 4.62904s; opacity: 0.697776; font-size: 16.697px;">❄</div><div class="snowflake" style="left: 83.2017%; animation-duration: 2.95836s; opacity: 0.406688; font-size: 12.4975px;">❄</div><div class="snowflake" style="left: 33.5616%; animation-duration: 4.12787s; opacity: 0.583954; font-size: 10.7311px;">❄</div><div class="snowflake" style="left: 14.8648%; animation-duration: 3.27048s; opacity: 0.0119659; font-size: 16.1582px;">❄</div><div class="snowflake" style="left: 10.1656%; animation-duration: 4.59563s; opacity: 0.000838849; font-size: 14.7265px;">❄</div><div class="snowflake" style="left: 51.7241%; animation-duration: 3.65685s; opacity: 0.00213922; font-size: 16.1519px;">❄</div><div class="snowflake" style="left: 18.8503%; animation-duration: 3.5424s; opacity: 0.43755; font-size: 18.6292px;">❄</div><div class="snowflake" style="left: 44.935%; animation-duration: 3.84309s; opacity: 0.0994645; font-size: 13.1883px;">❄</div><div class="snowflake" style="left: 74.4123%; animation-duration: 3.32287s; opacity: 0.773261; font-size: 11.7262px;">❄</div><div class="snowflake" style="left: 67.4304%; animation-duration: 3.45723s; opacity: 0.577449; font-size: 13.2354px;">❄</div><div class="snowflake" style="left: 48.087%; animation-duration: 3.91455s; opacity: 0.652963; font-size: 19.9029px;">❄</div><div class="snowflake" style="left: 30.0959%; animation-duration: 2.39523s; opacity: 0.427881; font-size: 11.8314px;">❄</div><div class="snowflake" style="left: 47.8487%; animation-duration: 2.98635s; opacity: 0.142389; font-size: 17.341px;">❄</div><div class="snowflake" style="left: 44.8597%; animation-duration: 4.23484s; opacity: 0.652359; font-size: 16.3051px;">❄</div><div class="snowflake" style="left: 42.6324%; animation-duration: 3.53831s; opacity: 0.404797; font-size: 16.5702px;">❄</div><div class="snowflake" style="left: 89.6731%; animation-duration: 2.39042s; opacity: 0.767424; font-size: 10.726px;">❄</div><div class="snowflake" style="left: 17.055%; animation-duration: 3.02945s; opacity: 0.766473; font-size: 19.8565px;">❄</div><div class="snowflake" style="left: 35.3646%; animation-duration: 2.04272s; opacity: 0.778139; font-size: 18.8885px;">❄</div><div class="snowflake" style="left: 94.977%; animation-duration: 3.86112s; opacity: 0.243585; font-size: 11.6786px;">❄</div><div class="snowflake" style="left: 55.8144%; animation-duration: 2.11966s; opacity: 0.190354; font-size: 19.1446px;">❄</div><div class="snowflake" style="left: 56.6869%; animation-duration: 4.35155s; opacity: 0.756056; font-size: 16.7954px;">❄</div><div class="snowflake" style="left: 45.5115%; animation-duration: 4.66158s; opacity: 0.999712; font-size: 17.4238px;">❄</div></body></html>
